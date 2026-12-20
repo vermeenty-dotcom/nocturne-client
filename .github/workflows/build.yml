@@ -29,7 +29,10 @@ jobs:
           [ -n "$LOADER" ] && sed -i "s|^loader_version=.*|loader_version=$LOADER|" gradle.properties
           [ -n "$API" ] && sed -i "s|^fabric_version=.*|fabric_version=$API|" gradle.properties
           [ -n "$LOOM" ] && sed -i "s|^loom_version=.*|loom_version=$LOOM|" gradle.properties
-          cat gradle.properties
+          GRADLE=$(curl -fsS "https://services.gradle.org/versions/current" | jq -r '.version')
+          echo "GRADLE=$GRADLE"
+          [ -n "$GRADLE" ] && [ "$GRADLE" != "null" ] && sed -i "s|gradle-[0-9.]*-bin.zip|gradle-$GRADLE-bin.zip|" gradle/wrapper/gradle-wrapper.properties
+          cat gradle.properties gradle/wrapper/gradle-wrapper.properties
 
       - name: Build
         run: chmod +x gradlew && ./gradlew build --no-daemon --stacktrace
