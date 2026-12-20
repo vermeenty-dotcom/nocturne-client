@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "nocturne",
+  "version": "${version}",
+  "name": "Nocturne Client",
+  "description": "A calm, dark visual client: HUD, zoom, fullbright, particle cosmetics and a winter mode. Press Right Shift.",
+  "authors": ["paltry_"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.nocturne.client.NocturneClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21"
+  }
+}
